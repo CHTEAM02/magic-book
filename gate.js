@@ -1,6 +1,6 @@
 // 비밀번호로 잠긴 그림·목소리·글을 풀고 나서 책을 시작한다
 (() => {
-  const SALT = 'Dzg4kElN21MrCHIvKGCg4A==', IV = '4HQAotIOJBtA9+KY', ITER = 300000, SIZES = [6291456, 6291456, 6291456, 333235], NORM = true, KEY = 'santa-book-pass';
+  const SALT = '397B5fgdN9753rc/xdK7fg==', IV = 'UsQWbxejmOxgT0IB', ITER = 300000, SIZES = [6291456, 6291456, 6291456, 333235], NORM = true, KEY = 'santa-book-pass';
   const $ = id => document.getElementById(id), gate = $('gate'), pw = $('gpw'), go = $('ggo'), msg = $('gmsg'), bar = $('gbar').firstElementChild;
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), total = SIZES.reduce((a, b) => a + b, 0);
   const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'bad' : ''; };
