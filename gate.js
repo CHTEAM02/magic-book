@@ -1,11 +1,11 @@
 // 비밀번호로 잠긴 그림·목소리·글을 풀고 나서 책을 시작한다
 (() => {
-  const SALT = 'bVruCxAn9lcsaPLm6Hex3A==', IV = 'O4UUAEFrkKluYc0j', ITER = 300000, SIZES = [6291456, 6291456, 6291456, 333235], NORM = true, KEY = 'santa-book-pass';
+  const SALT = 'K6wjysraRreT0yaBCPhupw==', IV = 'wN2KamFvMEPDAsLK', ITER = 300000, SIZES = [6291456, 6291456, 6291456, 333235], NORM = true, KEY = 'santa-book-pass';
   const $ = id => document.getElementById(id), gate = $('gate'), pw = $('gpw'), go = $('ggo'), msg = $('gmsg'), bar = $('gbar').firstElementChild;
   const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), total = SIZES.reduce((a, b) => a + b, 0);
   const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'bad' : ''; };
   let got = 0, busy = false;
-  const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src.startsWith('blob:') ? src : src + '?v=6'; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
+  const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src.startsWith('blob:') ? src : src + '?v=7'; s.onload = ok; s.onerror = no; document.body.appendChild(s); });
   const part = async i => { await script('d/p' + i + '.js'); const a = b64(window.__SB[i]); window.__SB[i] = null; got += a.length; bar.style.width = got / total * 100 + '%'; return a; };
   const data = Promise.all(SIZES.map((_, i) => part(i))).then(ps => { const all = new Uint8Array(total); let n = 0; for (const p of ps) { all.set(p, n); n += p.length; } say(pw.value ? '' : '비밀번호를 넣고 [책 열기]를 눌러 주세요'); return all; });
   data.catch(() => say('책을 가져오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.', true));
