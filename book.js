@@ -327,7 +327,7 @@ async function nplay() {
   for (const l of L) {
     const bufs = await Promise.all(l.c.map(c => nload(c[0]))); if (my !== ntok) return; if (bufs.some(b => !b)) continue;
     const who = $('who'); who.textContent = l.who; who.dataset.k = WHO[l.who] || 'kid';
-    const sp = l.w.map(w => { const e = document.createElement('span'); e.textContent = w; return e; }); $('line').replaceChildren(...sp); $('sub').className = 'on';
+    const sp = l.w.map(w => { const e = document.createElement('span'); e.textContent = w; e.dataset.w = w; return e; }); $('line').replaceChildren(...sp); $('sub').className = 'on';
     const t0 = ctx.currentTime + .08; let qi = 0, wi = 0;
     nsrc = bufs.map((b, i) => { const x = ctx.createBufferSource(); x.buffer = b; x.playbackRate.value = l.c[i][1]; x.connect(Sound.voice()); x.start(t0 + i * .035); return x; });
     await new Promise(ok => { const go = () => { if (my !== ntok) return ok(); const t = ctx.currentTime - t0;
