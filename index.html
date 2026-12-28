@@ -5,7 +5,7 @@
 <title>마법 책</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link rel="stylesheet" href="fonts.css?v=4">
+<link rel="stylesheet" href="fonts.css?v=5">
 <style>
 :root{color-scheme:dark;--bg:#3a1216;--paper:#fff6e3;--ink:#33191a;--red:#b3262b;--gold:#f6c64f}
 *{box-sizing:border-box;min-width:0}
@@ -116,6 +116,8 @@ input[type=range]{width:min(200px,42vw);accent-color:var(--red);height:32px}inpu
   <p id="msg" role="status" hidden></p>
   <h3>소리와 화면</h3>
   <div class="row"><label for="va">배경음 <input type="range" id="va" min="0" max="1" step=".05" value=".7"></label><label for="vf">효과음 <input type="range" id="vf" min="0" max="1" step=".05" value=".8"></label><label for="vv">목소리 <input type="range" id="vv" min="0" max="1.5" step=".05" value="1"></label><label for="ws"><input type="checkbox" id="ws"> 소리 글자 보이기</label><label for="fs"><input type="checkbox" id="fs"> 가장자리를 잘라 화면에 꽉 채우기</label></div>
+  <h3>새로 고침</h3>
+  <div class="row"><button class="line" id="fresh">최신 내용으로 새로 고침</button><span style="opacity:.6">지금 판: 5</span></div>
   <h3>장면</h3>
   <p>그림을 누르면 그 장면으로 갑니다.</p>
   <div id="grid"></div>
@@ -143,7 +145,7 @@ input[type=range]{width:min(200px,42vw);accent-color:var(--red);height:32px}inpu
 <button id="ggo">책 열기</button>
 <div id="gbar"><i></i></div>
 <p id="gmsg" role="status" aria-live="polite">책을 가져오고 있어요…</p>
-</form><span id="gver">판 4</span></div>
-<script src="gate.js?v=4"></script>
+</form><span id="gver">판 5</span></div>
+<script src="gate.js?v=5"></script>
 </body>
 </html>
