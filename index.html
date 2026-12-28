@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마법 책</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#3a1216;--paper:#fff6e3;--ink:#33191a;--red:#b3262b;--gold:#f6c64f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--paper);font:17px/1.5 Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;transition:background-color 1.4s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#air{pointer-events:none}
+#end{pointer-events:none;opacity:0;transition:opacity .9s}#end.on{opacity:1}
+#cam{position:absolute;inset:0;transform-origin:50% 42%;animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(12,6,24,.55) 100%);opacity:.5;transition:opacity 1.4s}
+#stage[data-m=tense] #vig{opacity:1}#stage[data-m=warm] #vig{opacity:.32}
+#bars{position:absolute;inset:0;pointer-events:none}
+#bars::before,#bars::after{content:"";position:absolute;left:0;right:0;height:6.5%;background:#07040a;transition:transform 1s cubic-bezier(.3,.7,.2,1)}
+#bars::before{top:0;transform:translateY(-101%)}#bars::after{bottom:0;transform:translateY(101%)}
+#stage[data-m=tense] #bars::before,#stage[data-m=tense] #bars::after{transform:none}
+#stage.shake #book{animation:sh .09s 14 alternate}#stage.shake2 #book{animation:sh .1s 6 alternate}
+@keyframes sh{from{transform:translate(-5px,2px)}to{transform:translate(5px,-3px)}}
+#flash{position:absolute;inset:0;background:#fffbe9;opacity:0;pointer-events:none}
+#flash.on{animation:fl .9s ease-out}@keyframes fl{0%{opacity:0}18%{opacity:.85}100%{opacity:0}}
+#flash.dim{background:#0a0408;animation:dm 1.8s ease-in-out}@keyframes dm{0%,100%{opacity:0}20%{opacity:.55}40%{opacity:.15}60%{opacity:.6}80%{opacity:.2}}
+#flash.white{animation:fw 2.2s ease-out}@keyframes fw{0%{opacity:0}25%,50%{opacity:1}100%{opacity:0}}
+#word{position:absolute;left:50%;top:30%;color:var(--gold);font-size:clamp(44px,11vmin,128px);line-height:1;white-space:nowrap;pointer-events:none;opacity:0;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;transform:translate(-50%,-50%)}
+#word.on{animation:wd 1.7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes wd{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-10deg)}16%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(-4deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}100%{opacity:0;transform:translate(-50%,-70%) scale(1) rotate(-4deg)}}
+#sub{position:absolute;left:0;right:0;bottom:0;padding:7% 5% max(3.4%,18px);background:linear-gradient(transparent,rgba(5,8,28,.88) 58%);text-align:center;pointer-events:none;opacity:0;transition:opacity .35s}
+#sub.on{opacity:1}
+#who{display:inline-block;font-size:clamp(14px,1.9vw,24px);line-height:1;padding:.32em .9em .26em;border-radius:1em;background:var(--gold);color:var(--ink);margin-bottom:.45em}
+#who[data-k=narr]{background:rgba(253,246,227,.22);color:var(--paper)}#who[data-k=santa]{background:#c4262e;color:#fff}#who[data-k=mon]{background:#5b4a8a;color:#fff}
+#line{margin:0;font-size:clamp(22px,3.5vw,46px);line-height:1.32;word-break:keep-all;text-wrap:balance}
+#line span{display:inline-block;margin:0 .14em;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#ffd84a var(--p,0%),#fff var(--p,0%));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 2px rgba(0,0,0,.85))}
+#line span.done{--p:100%}
+#next{position:absolute;right:1.6%;top:50%;width:clamp(46px,6vw,76px);aspect-ratio:1;margin-top:-3vw;border-radius:50%;background:rgba(246,196,69,.92);color:var(--ink);display:grid;place-items:center;font-size:clamp(22px,3vw,38px);pointer-events:none;opacity:0;transition:opacity .4s}
+#next.on{opacity:1;animation:nx 1.3s ease-in-out infinite}@keyframes nx{50%{transform:translateX(8px)}}
+#pz{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(5,8,28,.82);border-radius:18px;padding:16px 26px;font-size:clamp(18px,2.6vw,30px);pointer-events:none;opacity:0;transition:opacity .2s}#pz.on{opacity:1}
+body.narr #dots{display:none}
+#dots{position:fixed;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:7px;pointer-events:none}
+#dots i{width:7px;height:7px;border-radius:50%;background:var(--paper);opacity:.28}#dots i.on{opacity:.9;background:var(--gold)}
+#gear{position:fixed;right:6px;top:6px;width:48px;height:48px;border:0;border-radius:50%;background:none;color:var(--paper);opacity:.35;padding:12px}
+#gear:hover,#gear:focus-visible{opacity:1}
+#quit{position:fixed;right:56px;top:6px;height:48px;min-width:48px;border:0;border-radius:24px;background:none;color:var(--paper);opacity:.35;padding:12px;display:flex;align-items:center;gap:8px;font:inherit;font-size:17px;z-index:5}
+#quit svg{display:block;width:24px;height:24px;flex:none}#quit span{display:none;white-space:nowrap;padding-right:6px}
+#quit.ask{opacity:1;background:#b3262e;color:#fff;box-shadow:0 4px 18px #0008}#quit.ask span{display:inline}#gear svg{display:block;width:24px;height:24px}
+</style>
+<main id="stage" aria-label="그림책. 왼쪽으로 밀면 다음 장, 톡 치면 효과">
+  <div id="cam"><canvas id="book"></canvas><canvas id="gl" hidden></canvas></div><canvas id="end"></canvas><canvas id="air"></canvas><div id="vig"></div><div id="bars"></div><div id="flash"></div><div id="word" aria-live="polite"></div>
+  <div id="sub" aria-live="off"><div><b id="who"></b></div><p id="line"></p></div>
+  <div id="next" aria-hidden="true">▶</div>
+  <div id="pz">잠시 멈춤 · 화면을 누르면 이어서 읽어요</div>
+</main>
+<div id="dots"></div>
+<button id="quit" aria-label="앱 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>한 번 더 누르면 닫혀요</span></button>
+<button id="gear" aria-label="설정 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+
+<style>
+#start{position:fixed;left:0;top:0;width:50%;height:100%;background:linear-gradient(90deg,rgba(8,10,40,.6),rgba(8,10,40,0));text-shadow:0 2px 12px #0a0a30;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px clamp(18px,4vw,64px)}
+#start h1{font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0;text-wrap:balance}
+#start p{margin:0;max-width:26em}
+.big,.line{text-shadow:none}
+.big{min-height:64px;border:0;border-radius:18px;background:var(--gold);color:var(--ink);font-size:24px;padding:10px 26px;align-self:flex-start;box-shadow:0 6px 0 #b98718}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #b98718}
+.line{min-height:48px;border:2px solid currentColor;border-radius:14px;background:none;color:inherit;padding:8px 18px;align-self:flex-start}
+#start small{font-size:15px;opacity:.85}
+@media (orientation:portrait){#start{width:100%;height:auto;top:auto;bottom:0;padding-bottom:30px;gap:12px}}
+</style>
+<section id="start">
+  <h1>산타의 마법 책</h1>
+  <button class="big" id="open">읽어 주는 마법 책 열기</button>
+  <button class="line" id="open2">읽어 주고, 책장은 내가 넘기기</button>
+  <button class="line" id="open3">목소리 없이 내가 읽기</button>
+  <button class="line" id="put1" hidden>그림 바꾸기</button>
+  <small id="note" role="status"></small>
+</section>
+
+<style>
+#panel{position:fixed;inset:0;margin:auto;width:min(880px,96vw);height:min(94%,760px);border:0;border-radius:22px;background:var(--paper);color:var(--ink);padding:0;overflow:hidden}
+#panel::backdrop{background:#1a0708b8}
+#panel>div{height:100%;overflow:auto;padding:18px clamp(16px,3vw,30px) 26px;-webkit-overflow-scrolling:touch}
+#panel header{display:flex;align-items:center;justify-content:space-between;gap:12px}#panel h2{margin:0;font-weight:400;font-size:28px}
+#panel h3{font-weight:400;font-size:20px;margin:20px 0 6px}
+#panel p{margin:4px 0 10px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.row label{display:flex;align-items:center;gap:12px;min-height:44px}
+input[type=range]{width:min(200px,42vw);accent-color:var(--red);height:32px}input[type=checkbox]{width:24px;height:24px;accent-color:var(--red)}
+#panel .fill{min-height:48px;border:0;border-radius:14px;background:var(--red);color:#fff;padding:8px 20px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:8px}
+#grid div{display:grid;gap:4px}
+#grid .go{border:0;padding:0;border-radius:10px;overflow:hidden;background:#e7d6b5;aspect-ratio:1.414;display:block;width:100%}
+#grid .go.on{outline:4px solid var(--red)}#grid canvas{width:100%;height:100%;display:block}
+#grid .sw{min-height:44px;border:0;background:none;color:var(--red);font-size:15px;text-align:left;padding:0 2px;text-decoration:underline;text-underline-offset:3px}
+#msg{min-height:1.5em;color:var(--red)}
+</style>
+<dialog id="panel" aria-labelledby="pt"><div>
+  <header><h2 id="pt">산타만 보는 설정</h2><button class="line" id="close">닫기</button></header>
+  <h3 hidden>그림 넣기</h3>
+  <p hidden>그림 여러 장이나 PDF 하나를 고르세요. 파일 이름이 표지, 01, 02처럼 되어 있으면 번호에 맞춰 들어가고, 아니면 고른 파일의 이름 순서대로 들어갑니다. 그림은 이 태블릿에만 저장됩니다.</p>
+  <div class="row" hidden><button class="fill" id="put2">그림이나 PDF 고르기</button><button class="line" id="reset">처음 그림으로 되돌리기</button></div>
+  <p id="msg" role="status" hidden></p>
+  <h3>소리와 화면</h3>
+  <div class="row"><label for="va">배경음 <input type="range" id="va" min="0" max="1" step=".05" value=".7"></label><label for="vf">효과음 <input type="range" id="vf" min="0" max="1" step=".05" value=".8"></label><label for="vv">목소리 <input type="range" id="vv" min="0" max="1.5" step=".05" value="1"></label><label for="ws"><input type="checkbox" id="ws"> 소리 글자 보이기</label><label for="fs"><input type="checkbox" id="fs"> 가장자리를 잘라 화면에 꽉 채우기</label></div>
+  <h3>장면</h3>
+  <p>그림을 누르면 그 장면으로 갑니다.</p>
+  <div id="grid"></div>
+</div></dialog>
+<input type="file" id="many" accept="image/*,application/pdf,.pdf" multiple hidden>
+<input type="file" id="one" accept="image/*" hidden>
+<style>
+#gate{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#5a1b20,#2a0c10);padding:20px}
+#gate form{width:min(420px,100%);background:var(--paper);color:var(--ink);border-radius:22px;padding:26px 24px 22px;text-align:center;box-shadow:0 18px 50px #0008}
+#gate h1{margin:0 0 4px;font-size:30px;font-weight:400;color:var(--red)}
+#gate p{margin:0 0 16px;font-size:17px}
+#gate input{width:100%;height:60px;border:3px solid #d9c9a6;border-radius:14px;background:#fff;color:var(--ink);font-size:30px;text-align:center;letter-spacing:.12em}
+#gate button{width:100%;height:58px;margin-top:12px;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:22px}
+#gate button:disabled{opacity:.55}
+#gmsg{min-height:1.5em;margin:12px 0 0;font-size:16px;color:#7a5a2a}
+#gmsg.bad{color:var(--red)}
+#gbar{height:8px;margin-top:10px;border-radius:4px;background:#eadfc6;overflow:hidden}#gbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+#grid .sw{display:none}
+</style>
+<div id="gate"><form id="gform" autocomplete="off">
+<h1>산타의 마법 책</h1>
+<p>책에 적힌 비밀번호를 넣어 주세요</p>
+<input id="gpw" type="text" maxlength="24" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="비밀번호" autocomplete="off">
+<button id="ggo">책 열기</button>
+<div id="gbar"><i></i></div>
+<p id="gmsg" role="status" aria-live="polite">책을 가져오고 있어요…</p>
+</form></div>
+<script src="gate.js"></script>
+</body>
+</html>
